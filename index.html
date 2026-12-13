@@ -5,329 +5,267 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
   <meta name="robots" content="noindex,nofollow" />
-  <meta name="description" content="#ownyourowndata — privacy, security, and digital self-determination." />
-  <title>#ownyourowndata</title>
+  <meta name="description" content="Michael Whyte — CFOO, builder of helpful things, and author of The Thank You Tree, a children's book about the Halifax Christmas tree Nova Scotia sends to Boston." />
+  <meta property="og:title" content="Michael Whyte" />
+  <meta property="og:description" content="CFOO, builder of helpful things, and author of The Thank You Tree." />
+  <meta property="og:url" content="https://mwhyte.com/" />
+  <meta property="og:type" content="website" />
+  <title>Michael Whyte</title>
   <style>
     :root{
-      --bg: #0b0f17;
-      --panel: rgba(255,255,255,.06);
-      --panel2: rgba(255,255,255,.10);
-      --text: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.70);
-      --faint: rgba(255,255,255,.52);
-      --border: rgba(255,255,255,.14);
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
-      --radius: 18px;
-      --max: 980px;
+      --bg:#0b0f17;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.10);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --faint:rgba(255,255,255,.52);
+      --border:rgba(255,255,255,.14);
+      --shadow:0 18px 60px rgba(0,0,0,.55);
+      --radius:18px;
+      --max:980px;
+      --green:#8fd6a8;
     }
-
     @media (prefers-color-scheme: light){
       :root{
-        --bg: #f6f7fb;
-        --panel: rgba(10,14,22,.05);
-        --panel2: rgba(10,14,22,.08);
-        --text: rgba(10,14,22,.92);
-        --muted: rgba(10,14,22,.70);
-        --faint: rgba(10,14,22,.55);
-        --border: rgba(10,14,22,.12);
-        --shadow: 0 18px 60px rgba(10,14,22,.12);
+        --bg:#f6f7fb;
+        --panel:rgba(10,14,22,.05);
+        --panel2:rgba(10,14,22,.08);
+        --text:rgba(10,14,22,.92);
+        --muted:rgba(10,14,22,.70);
+        --faint:rgba(10,14,22,.55);
+        --border:rgba(10,14,22,.12);
+        --shadow:0 18px 60px rgba(10,14,22,.12);
+        --green:#2e7d4f;
       }
     }
-
     *{box-sizing:border-box}
-    html,body{height:100%}
     body{
       margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      background: var(--bg);
-      color: var(--text);
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--text);
       overflow-x:hidden;
+      line-height:1.5;
     }
-
-    /* Subtle animated gradient */
     .bg{
-      position: fixed;
-      inset: -40vh -40vw;
+      position:fixed; inset:-40vh -40vw;
       background:
-        radial-gradient(60vh 60vh at 20% 20%, rgba(120,155,255,.28), transparent 60%),
-        radial-gradient(65vh 65vh at 80% 25%, rgba(175,120,255,.24), transparent 60%),
-        radial-gradient(70vh 70vh at 40% 90%, rgba(120,255,210,.16), transparent 60%);
-      filter: blur(26px);
-      opacity: .9;
-      animation: drift 18s ease-in-out infinite alternate;
-      pointer-events:none;
-      z-index:-1;
+        radial-gradient(60vh 60vh at 20% 20%, rgba(120,155,255,.26), transparent 60%),
+        radial-gradient(65vh 65vh at 80% 25%, rgba(175,120,255,.20), transparent 60%),
+        radial-gradient(70vh 70vh at 40% 90%, rgba(120,255,170,.18), transparent 60%);
+      filter:blur(26px); opacity:.9;
+      animation:drift 18s ease-in-out infinite alternate;
+      pointer-events:none; z-index:-1;
     }
     @keyframes drift{
-      from{transform: translate3d(-1.5%, -1.2%, 0) scale(1.02)}
-      to{transform: translate3d(1.2%, 1.6%, 0) scale(1.04)}
+      from{transform:translate3d(-1.5%,-1.2%,0) scale(1.02)}
+      to{transform:translate3d(1.2%,1.6%,0) scale(1.04)}
     }
-
+    @media (prefers-reduced-motion: reduce){ .bg{animation:none} }
     a{color:inherit}
-    .wrap{
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 32px 18px 56px;
-      min-height: 100%;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:40px 18px 56px; display:grid; gap:18px}
 
     .card{
-      width:100%;
-      background: linear-gradient(180deg, var(--panel), transparent);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 30px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      position:relative;
-      overflow:hidden;
-    }
-
-    .card:before{
-      content:"";
-      position:absolute;
-      inset:-2px;
-      border-radius: var(--radius);
-      background: linear-gradient(120deg, rgba(255,255,255,.12), transparent 35%, rgba(255,255,255,.10));
-      opacity:.35;
-      pointer-events:none;
-    }
-
-    header{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:18px;
-      position:relative;
-    }
-
-    .tag{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      padding: 10px 14px;
-      border-radius: 999px;
+      background:linear-gradient(180deg,var(--panel),transparent);
       border:1px solid var(--border);
-      background: var(--panel2);
-      font-weight: 650;
-      letter-spacing: .2px;
-      line-height:1;
-      user-select:none;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:30px;
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    }
+    .eyebrow{
+      margin:0 0 14px; font-size:12.5px; font-weight:700;
+      letter-spacing:.14em; text-transform:uppercase; color:var(--faint);
     }
 
-    .dot{
-      width:10px;height:10px;border-radius:999px;
-      background: currentColor;
-      opacity:.9;
-      box-shadow: 0 0 0 6px rgba(255,255,255,.08);
+    /* Hero */
+    .hero{display:flex; gap:24px; align-items:center; flex-wrap:wrap}
+    .avatar{
+      width:96px; height:96px; border-radius:999px; flex:none;
+      border:1px solid var(--border);
+      background:
+        linear-gradient(135deg, rgba(120,155,255,.45), rgba(120,255,170,.35));
+      display:grid; place-items:center;
+      font-weight:750; font-size:30px; letter-spacing:-.02em;
+      position:relative; overflow:hidden;
     }
+    .avatar img,.cover img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+    h1{margin:0; font-size:clamp(34px,4.6vw,54px); line-height:1.05; letter-spacing:-.03em}
+    .lead{margin:10px 0 0; font-size:clamp(16px,1.7vw,19px); color:var(--muted); max-width:62ch}
 
-    h1{
-      margin: 18px 0 10px;
-      font-size: clamp(34px, 4.4vw, 54px);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      position:relative;
+    /* Book */
+    .book{display:grid; gap:26px; align-items:center}
+    @media (min-width:760px){ .book{grid-template-columns:260px 1fr} }
+    .cover{
+      aspect-ratio:1/1; width:100%; max-width:260px; border-radius:10px;
+      border:1px solid var(--border);
+      box-shadow:0 14px 40px rgba(0,0,0,.35);
+      background:
+        linear-gradient(160deg,#1d3b2c,#0f2219);
+      display:grid; place-items:center; text-align:center;
+      color:#f3efe2; font-weight:750; font-size:22px; padding:20px;
+      position:relative; overflow:hidden;
     }
+    .book h2{margin:0; font-size:clamp(26px,3.2vw,36px); letter-spacing:-.02em; line-height:1.1}
+    .book .sub{margin:8px 0 14px; color:var(--green); font-weight:650}
+    .book p{margin:0 0 12px; color:var(--muted); max-width:58ch}
 
-    .lead{
-      margin: 0 0 18px;
-      font-size: clamp(16px, 1.65vw, 19px);
-      line-height: 1.55;
-      color: var(--muted);
-      max-width: 70ch;
-      position:relative;
-    }
-
-    .grid{
-      display:grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 14px;
-      margin-top: 22px;
-      position:relative;
-    }
-
-    .box{
-      grid-column: span 12;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.03);
-      border-radius: 16px;
-      padding: 16px 16px 14px;
-    }
-
-    @media (min-width: 860px){
-      .box{grid-column: span 6;}
-    }
-
-    .box h2{
-      margin:0 0 8px;
-      font-size: 16px;
-      letter-spacing:.2px;
-    }
-    .box p{
-      margin:0;
-      color: var(--muted);
-      line-height:1.55;
-      font-size: 15px;
-    }
-
-    .actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap: 10px;
-      margin-top: 20px;
-      position:relative;
-    }
-
+    .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
     .btn{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border:1px solid var(--border);
-      background: var(--panel2);
-      text-decoration:none;
-      font-weight: 650;
-      letter-spacing:.2px;
-      transition: transform .08s ease, background .2s ease, border-color .2s ease;
-      will-change: transform;
+      display:inline-flex; align-items:center; gap:10px;
+      padding:11px 15px; border-radius:12px;
+      border:1px solid var(--border); background:var(--panel2);
+      text-decoration:none; font-weight:650;
+      transition:transform .08s ease, background .2s ease;
     }
-    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.14)}
-    .btn:active{transform: translateY(0px) scale(.99)}
-
+    .btn:hover{transform:translateY(-1px)}
     .btn.primary{
-      background: linear-gradient(135deg, rgba(120,155,255,.28), rgba(175,120,255,.22));
-      border-color: rgba(255,255,255,.22);
+      background:linear-gradient(135deg, rgba(120,255,170,.30), rgba(120,155,255,.24));
+      border-color:rgba(255,255,255,.22);
     }
 
-    .btn svg{width:18px;height:18px; opacity:.92}
-
-    .fine{
-      margin-top: 18px;
-      color: var(--faint);
-      font-size: 13px;
-      line-height:1.5;
-      position:relative;
+    /* Projects */
+    .grid{display:grid; gap:14px; grid-template-columns:1fr}
+    @media (min-width:700px){ .grid{grid-template-columns:1fr 1fr} }
+    .proj{
+      display:block; text-decoration:none;
+      border:1px solid var(--border); background:rgba(255,255,255,.03);
+      border-radius:16px; padding:18px;
+      transition:transform .08s ease, border-color .2s ease;
     }
-
-    .mono{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-weight: 650;
+    a.proj:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.28)}
+    .logo{
+      height:72px; border-radius:12px; background:#fff; margin:0 0 14px;
+      display:flex; align-items:center; justify-content:center; gap:14px; padding:10px 14px;
     }
+    .logo img{max-height:100%; max-width:100%; object-fit:contain}
+    .logo.split{height:96px}
+    .logo.split img{max-width:46%}
+    .proj h3{margin:0 0 4px; font-size:17px}
+    .proj .role{margin:0 0 8px; font-size:13px; color:var(--faint); font-weight:650}
+    .proj p{margin:0; color:var(--muted); font-size:15px}
+    .proj .go{text-decoration:none; display:inline-block; margin-top:10px; font-size:13.5px; font-weight:650; color:var(--green)}
+
+    /* Own your data */
+    .own{display:flex; gap:18px; justify-content:space-between; align-items:center; flex-wrap:wrap}
+    .own h2{margin:0 0 6px; font-size:20px}
+    .own p{margin:0; color:var(--muted); max-width:56ch}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-weight:650}
 
     footer{
-      margin-top: 22px;
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-      color: var(--faint);
-      font-size: 12.5px;
-      position:relative;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      color:var(--faint); font-size:13px; padding:4px 6px;
     }
-
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      border:1px solid var(--border);
-      background: rgba(255,255,255,.03);
-      text-decoration:none;
-    }
-
-    .kbd{
-      border:1px solid var(--border);
-      background: rgba(255,255,255,.05);
-      border-bottom-color: rgba(255,255,255,.18);
-      padding: 2px 6px;
-      border-radius: 7px;
-      font-size: 12px;
-    }
+    footer a{text-decoration:none}
   </style>
 </head>
-
 <body>
   <div class="bg" aria-hidden="true"></div>
 
   <main class="wrap">
-    <section class="card" role="region" aria-label="Own your own data">
-      <header>
-        <div class="tag" title="A small reminder for a big internet">
-          <span class="dot" aria-hidden="true"></span>
-          <span class="mono">#ownyourowndata</span>
-        </div>
-      </header>
 
-      <h1>Your data is your life.<br/>Treat it that way.</h1>
-      <p class="lead">
-        <span class="mono">#ownyourowndata</span> is a simple idea: your messages, files, photos, contacts,
-        and calendar shouldn’t be the “product” that funds someone else’s business model.
-        The goal is digital self-determination — tools that serve <em>you</em>, not advertisers.
-      </p>
+    <!-- Hero -->
+    <section class="card hero">
+      <!-- Add a square photo named me.jpg to this folder and it will appear here. -->
+      <div class="avatar" aria-hidden="true">MW<img src="me.jpg" alt="" onerror="this.remove()"></div>
+      <div>
+        <h1>Michael Whyte</h1>
+        <p class="lead">
+          CFOO by day. On the side, I build helpful products for people and dogs.
+          And now I've written a children's book about kindness.
+        </p>
+      </div>
+    </section>
 
-      <div class="grid" id="what">
-        <div class="box">
-          <h2>What does “own” mean?</h2>
+    <!-- Book -->
+    <section class="card" aria-labelledby="book-title">
+      <p class="eyebrow">New book</p>
+      <div class="book">
+                <div class="cover" role="img" aria-label="Cover of The Thank You Tree">The Thank You Tree<img src="cover.jpg" alt="" onerror="this.remove()"></div>
+        <div>
+          <h2 id="book-title">The Thank You Tree</h2>
+          <p class="sub">Why does Nova Scotia send Boston a Christmas tree every year?</p>
           <p>
-            You control where your data lives, who can access it, and how it’s used. That includes
-            encryption, clear permissions, and the ability to leave without losing everything.
+            When Frankie sees a giant tree roll into Boston Common, there's only one question: why?
+            Over hot cocoa, Grampy John tells the true story of the 1917 Halifax explosion, a train
+            full of helpers racing through a blizzard, and a thank-you that has lasted more than
+            a hundred years.
           </p>
-        </div>
-
-        <div class="box">
-          <h2>Why it matters now</h2>
-          <p>
-            When your inbox and documents are readable by third parties, they become searchable,
-            shareable, and monetizable. Privacy isn’t secrecy — it’s safety, dignity, and autonomy.
-          </p>
-        </div>
-
-        <div class="box">
-          <h2>Practical wins</h2>
-          <p>
-            Less profiling. Fewer “nudges.” Less exposure if a vendor is breached. More confidence that
-            your work and personal life stay yours.
-          </p>
-        </div>
-
-        <div class="box">
-          <h2>Start small</h2>
-          <p>
-            Begin with email. It’s the master key to most accounts. Choose providers that prioritize
-            encryption, transparency, and user control — then build from there.
-          </p>
+          <p>A picture book for ages 4–8 about kindness, history, and remembering good deeds.</p>
+          <div class="actions">
+            <!-- TODO: replace this search link with the book's direct Amazon page link. -->
+            <a class="btn primary" href="https://www.amazon.com/s?k=The+Thank+You+Tree+Michael+Whyte" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="actions" aria-label="Actions">
-        <a class="btn primary" href="https://pr.tn/ref/P3M1SMTD" target="_blank" rel="noopener noreferrer">
-          <!-- shield icon -->
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2l8 4v6c0 5-3.2 9.4-8 10-4.8-.6-8-5-8-10V6l8-4z" stroke="currentColor" stroke-width="1.7"/>
-            <path d="M8.5 12l2.4 2.4L15.8 9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          Try Proton (referral)
+    <!-- Projects -->
+    <section class="card" aria-labelledby="work-title">
+      <p class="eyebrow" id="work-title">What I do and build</p>
+      <div class="grid">
+        <div class="proj">
+          <h3>Independent School CFOO</h3>
+          <p class="role">Chief Financial &amp; Operating Officer</p>
+          <p>Keeping the numbers and operations running at an independent school outside Boston.</p>
+        </div>
+
+        <a class="proj" href="https://leantowardsjoy.com" target="_blank" rel="noopener noreferrer">
+          <div class="logo"><img src="img/joy.png" alt="Lean Towards Joy logo" loading="lazy"></div>
+          <h3>Lean Towards Joy</h3>
+          <p class="role">Consulting</p>
+          <p>Practical business help for entrepreneurs, small business owners, and heart-centered practitioners, including HIPAA support for therapists and wellness practices.</p>
+          <span class="go">leantowardsjoy.com →</span>
         </a>
 
-      <p class="fine">
-        This page is intentionally simple: no trackers, no analytics, no ads.
-        Just a reminder to keep your digital life in your hands.
-      </p>
+        <a class="proj" href="https://titothetripod.com" target="_blank" rel="noopener noreferrer">
+          <div class="logo"><img src="img/tito.png" alt="Tito the Tripod app icon" loading="lazy"></div>
+          <h3>Tito the Tripod</h3>
+          <p class="role">iPhone app</p>
+          <p>A free app for dogs and their humans: check whether foods and household items are safe, find dog-friendly places, and help rescues share adoptable dogs.</p>
+          <span class="go">titothetripod.com →</span>
+        </a>
 
+        <a class="proj" href="https://onlyissues.io" target="_blank" rel="noopener noreferrer">
+          <div class="logo"><img src="img/onlyissues.png" alt="Only Issues logo" loading="lazy"></div>
+          <h3>Only Issues</h3>
+          <p class="role">Civic web app</p>
+          <p>Follow the bills moving through Congress, see what's getting attention, and weigh in on the issues you care about.</p>
+          <span class="go">onlyissues.io →</span>
+        </a>
+
+        <div class="proj">
+          <div class="logo split"><img src="img/gfmv.jpg" alt="GFMV logo" loading="lazy"><img src="img/gfnpt.png" alt="GFNPT logo" loading="lazy"></div>
+          <h3>Gluten-Free Guides</h3>
+          <p class="role">Dining guides</p>
+          <p>Where to eat gluten-free and allergy-friendly on Martha's Vineyard and in Newport.</p>
+          <a class="go" href="https://glutenfreemv.com" target="_blank" rel="noopener noreferrer">glutenfreemv.com →</a>
+          &nbsp;
+          <a class="go" href="https://glutenfreenpt.com" target="_blank" rel="noopener noreferrer">glutenfreenpt.com →</a>
+        </div>
+
+        <a class="proj" href="https://www.instagram.com/iammichaelwhyte/" target="_blank" rel="noopener noreferrer">
+          <h3>Follow along</h3>
+          <p class="role">Instagram</p>
+          <p>Books, building, and everything in between.</p>
+          <span class="go">@iammichaelwhyte →</span>
+        </a>
+      </div>
     </section>
-  </main>
 
-  <script>
-    // No tracking; just set the year.
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
+    <!-- Own your own data -->
+    <section class="card own">
+      <div>
+        <h2 class="mono">#ownyourowndata</h2>
+        <p>Your messages, files, and photos shouldn't be the product. A short note on digital self-determination and where to start.</p>
+      </div>
+      <a class="btn" href="/own/">Read it</a>
+    </section>
+
+    <footer>
+      <span>© Michael Whyte</span>
+      <span>No trackers, no analytics, no ads.</span>
+    </footer>
+  </main>
 </body>
 </html>
-
