@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanging with Lucy</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A swipeable musical picture book about a golden retriever named Lucy on a cross-country road trip. Readers swipe or tap through full-width watercolor spreads while the song plays. Looks like a warm storybook flipbook with a play button, page dots and arrows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ead2,#231a10);--ink:light-dark(#3a2a17,#f6ead2);--accent:#b8322a;--soft:light-dark(#e9d6b0,#3a2c1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Baskerville",Georgia,serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lock{position:fixed;inset:0;z-index:10;background:var(--bg);display:grid;place-items:center;padding:24px}
+#lock form{display:flex;flex-direction:column;gap:12px;width:min(340px,100%);text-align:center}
+#lock h2{font-size:32px;line-height:1.05;margin:0 0 4px}
+#lock input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--soft);background:light-dark(#fff,#1a130b);color:var(--ink)}
+#lock input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#lock button{min-height:48px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700}
+#lockmsg{min-height:1.4em;margin:0;font-size:14px}
+</style>
+<div id="lock"><form id="lockform">
+  <h2>Hanging with Lucy</h2>
+  <label for="pw">Enter the password to open the book</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <button type="submit" id="unlock">Open the book</button>
+  <p id="lockmsg" role="status"></p>
+</form></div>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+header h1{font-size:20px;margin:0;line-height:1.1}
+#play{display:flex;align-items:center;gap:8px;border:0;background:var(--accent);color:#fff;border-radius:999px;padding:0 18px;min-height:44px;font-weight:700}
+#play svg{width:16px;height:16px;fill:currentColor}
+#play[disabled]{background:var(--soft);color:var(--ink);cursor:default;font-weight:400;font-size:13px}
+</style>
+<header>
+  <h1>Hanging with Lucy</h1>
+  <button id="play" type="button" aria-label="Play song"><svg viewBox="0 0 16 16" id="ico"><path d="M3 1.5v13l11-6.5z"/></svg><span id="playtxt">Play song</span></button>
+</header>
+
+<style>
+main{flex:1;position:relative;display:flex;align-items:center}
+#book{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#book::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:8px 16px}
+.page img{max-width:100%;max-height:100%;aspect-ratio:2/1;object-fit:contain;border-radius:10px;box-shadow:0 10px 30px rgb(0 0 0/.25);background:var(--soft)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgb(255 255 255/.85);color:#3a2a17;font-size:24px;display:grid;place-items:center;box-shadow:0 2px 10px rgb(0 0 0/.2)}
+#prev{left:10px}#next{right:10px}
+.nav[disabled]{opacity:0;pointer-events:none}
+@media(max-width:600px){.nav{display:none}.page{padding:8px}}
+</style>
+<main>
+  <div id="book" tabindex="0" aria-label="Book pages, swipe or use arrow keys"></div>
+  <button class="nav" id="prev" type="button" aria-label="Previous page">‹</button>
+  <button class="nav" id="next" type="button" aria-label="Next page">›</button>
+</main>
+
+<style>
+footer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 16px 16px}
+#dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+#dots button{width:28px;height:28px;border:0;background:none;display:grid;place-items:center;padding:0}
+#dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--soft);transition:.2s}
+#dots button[aria-current=true]::after{background:var(--accent);transform:scale(1.3)}
+#hint{font-size:13px;opacity:.75;margin:0;text-align:center}
+</style>
+<footer>
+  <div id="dots" role="tablist" aria-label="Pages"></div>
+  <p id="hint">Press play and the pages turn with the song, or swipe at your own pace · Draft, 7 of 14 spreads</p>
+</footer>
+
+<audio id="song" preload="auto"></audio>
+
+<script>
+function start(media){
+  // Each spread: image, the time (seconds) it turns, and its sung lines with start times.
+  const pages = [
+    {t:0,  lines:[]},
+    {t:10, lines:[[10,"Oh, come on, Lucy, it's time to go!"]]},
+    {t:14, lines:[[14,"We're getting on the highway, taking every byway, we're headed for the open road!"],[21,"It's safe to say we won't be traveling slow."]]},
+    {t:28, lines:[[28,"Let's go, Lucy, grab everything you need!"]]},
+    {t:34, lines:[[34,"We're revving up the engine, full of grand intentions, setting out on the road!"]]},
+    {t:39, lines:[[39,"We gotta get a move on, there's lots of miles left to roll!"]]},
+    {t:45, lines:[[45,"Hanging with Lucy, adventure comes as we go!"],[50,"Hanging with Lucy, we are heading for the West Coast!"]]}
+  ].map((p,i) => ({...p, src:media[`p${i+1}.jpg`], alt:`Spread ${i+1}`}));
+  const book = document.getElementById('book');
+  const dots = document.getElementById('dots');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const song = document.getElementById('song');
+  song.src = media['song.mp3'];
+  const play = document.getElementById('play');
+  const playtxt = document.getElementById('playtxt');
+  const ico = document.getElementById('ico');
+
+  book.innerHTML = pages.map((p,i) => `<div class="page"><img src="${p.src}" alt="${p.alt}" ${i>1?'loading="lazy"':''}></div>`).join('');
+  dots.innerHTML = pages.map((p,i) => `<button type="button" role="tab" aria-label="Go to page ${i+1}" data-i="${i}"></button>`).join('');
+
+  let cur = 0;
+  const go = i => { i = Math.max(0, Math.min(pages.length-1, i)); book.children[i].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); };
+  const mark = () => {
+    [...dots.children].forEach((d,i) => d.setAttribute('aria-current', i===cur));
+    prev.disabled = cur===0; next.disabled = cur===pages.length-1;
+  };
+  book.addEventListener('scroll', () => {
+    const i = Math.round(book.scrollLeft / book.clientWidth);
+    if (i !== cur) { cur = i; mark(); }
+  }, {passive:true});
+  prev.addEventListener('click', () => go(cur-1));
+  next.addEventListener('click', () => go(cur+1));
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+  addEventListener('keydown', e => {
+    if (e.key==='ArrowRight') { e.preventDefault(); go(cur+1); }
+    if (e.key==='ArrowLeft') { e.preventDefault(); go(cur-1); }
+  });
+  addEventListener('resize', () => { book.style.scrollBehavior='auto'; book.scrollLeft = cur*book.clientWidth; book.style.scrollBehavior=''; });
+
+  const setPlaying = on => {
+    ico.innerHTML = on ? '<path d="M3 1.5h3.5v13H3zM9.5 1.5H13v13H9.5z"/>' : '<path d="M3 1.5v13l11-6.5z"/>';
+    playtxt.textContent = on ? 'Pause' : 'Play song';
+    play.setAttribute('aria-label', on ? 'Pause song' : 'Play song');
+  };
+  song.addEventListener('error', () => {
+    play.disabled = true; ico.innerHTML = ''; playtxt.textContent = 'Song coming soon';
+  });
+  song.addEventListener('ended', () => setPlaying(false));
+
+  // Auto page-turn: start time (seconds) of each spread in the song. Estimated, adjust as needed.
+  const cues = pages.map(p => p.t);
+  let lastCue = -1;
+  const cueAt = t => { let i = 0; while (i+1 < cues.length && t >= cues[i+1]) i++; return i; };
+  song.addEventListener('timeupdate', () => {
+    const i = cueAt(song.currentTime);
+    if (i !== lastCue) { lastCue = i; if (i !== cur) go(i); }
+  });
+  song.addEventListener('play', () => { lastCue = -1; });
+  mark();
+  play.addEventListener('click', async () => {
+    if (song.paused) { try { await song.play(); setPlaying(true); } catch (e) { setPlaying(false); } }
+    else { song.pause(); setPlaying(false); }
+  });
+}
+{
+  const form=document.getElementById('lockform'), msg=document.getElementById('lockmsg'), btn=document.getElementById('unlock');
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  form.addEventListener('submit', async e=>{
+    e.preventDefault(); btn.disabled=true; msg.textContent='Opening…';
+    try{
+      const res=await fetch('book.bin'); if(!res.ok) throw new Error('load');
+      const buf=new Uint8Array(await res.arrayBuffer());
+      const salt=buf.slice(0,16), iv=buf.slice(16,28), data=buf.slice(28);
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      let plain;
+      try{ plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data); }
+      catch(_){ msg.textContent='That password isn\'t right. Try again.'; btn.disabled=false; return; }
+      const files=JSON.parse(new TextDecoder().decode(plain)), media={};
+      for(const [name,[type,data64]] of Object.entries(files)) media[name]=URL.createObjectURL(new Blob([b64(data64)],{type}));
+      document.getElementById('lock').remove();
+      start(media);
+    }catch(err){ msg.textContent='The book couldn\'t load. Check your connection and try again.'; btn.disabled=false; }
+  });
+}
+
+</script>
+</body>
+</html>
